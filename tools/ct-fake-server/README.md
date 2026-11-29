@@ -155,6 +155,7 @@ Each was found by a failing run on a real device.
 
 | Lesson | What happens otherwise |
 |---|---|
+| An account with a fake address must have **no region** | the region wins and the account calls real CleverTap. Android SDK: `CtApi.getActualDomain` checks the region first. iOS: a config takes a region or an address, not both, and the Flutter plugin keeps the region |
 | A variables fetch must be answered with a `vars` object | `fetchVariables()` never completes |
 | Android cannot use a port in the address | every request fails with `%3A` in the URL |
 | A test in-app needs `"hasPortrait": true, "hasLandscape": true` | the SDK closes it at once on a landscape screen |
